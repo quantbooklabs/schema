@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schema.quantbook.app/payloads/ticker.schema.json",
+  "$comment": "quantbook protocol 1.1",
+  "title": "TickerPayload",
+  "description": "Domain body for a type=\"ticker\" message — a best-bid/ask and last-trade snapshot for a symbol.",
+  "type": "object",
+  "properties": {
+    "symbol": { "type": "string" },
+    "price": { "type": "number" },
+    "best_bid": { "type": "number" },
+    "best_ask": { "type": "number" },
+    "last_size": { "type": "number" },
+    "side": { "type": "string" },
+    "volume_24h": { "type": "number" }
+  },
+  "required": ["symbol", "price", "best_bid", "best_ask", "last_size", "side", "volume_24h"],
+  "additionalProperties": true
+}

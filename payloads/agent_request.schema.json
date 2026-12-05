@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schema.quantbook.app/payloads/agent_request.schema.json",
+  "$comment": "quantbook protocol 1.1",
+  "title": "AgentRequestPayload",
+  "description": "Domain body for a type=\"agent.request\" message published to \"agent.<provider>.<thread_id>\" to ask an AI agent service to run a turn. Never durable, never replayed. model overrides the provider's configured default model for this turn only.",
+  "type": "object",
+  "properties": {
+    "text": { "type": "string" },
+    "model": { "type": "string" }
+  },
+  "required": ["text"],
+  "additionalProperties": true
+}

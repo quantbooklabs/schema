@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schema.quantbook.app/payloads/book_level.schema.json",
+  "$comment": "quantbook protocol 1.1",
+  "title": "BookLevel",
+  "description": "One price level (price, size, and side) in an order book snapshot.",
+  "type": "object",
+  "properties": {
+    "price": { "type": "number" },
+    "size": { "type": "number" },
+    "side": { "type": "string" }
+  },
+  "required": ["price", "size", "side"],
+  "additionalProperties": true
+}

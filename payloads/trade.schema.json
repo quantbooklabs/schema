@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schema.quantbook.app/payloads/trade.schema.json",
+  "$comment": "quantbook protocol 1.1",
+  "title": "TradePayload",
+  "description": "Domain body for a type=\"trade\" message — one executed trade on a symbol.",
+  "type": "object",
+  "properties": {
+    "symbol": { "type": "string" },
+    "price": { "type": "number" },
+    "size": { "type": "number" },
+    "trade_id": { "type": "string" }
+  },
+  "required": ["symbol", "price", "size", "trade_id"],
+  "additionalProperties": true
+}

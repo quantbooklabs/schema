@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schema.quantbook.app/control/stored.schema.json",
+  "$comment": "quantbook protocol 1.1",
+  "title": "ControlStoredPayload",
+  "description": "Body of a control.stored message — the server's acknowledgement that a durable envelope was persisted, including when it will expire.",
+  "type": "object",
+  "properties": {
+    "for_id": { "type": "string" },
+    "stored_at_ts": { "type": "integer" },
+    "expiry_ts": { "type": "integer" }
+  },
+  "required": ["for_id", "stored_at_ts", "expiry_ts"],
+  "additionalProperties": true
+}

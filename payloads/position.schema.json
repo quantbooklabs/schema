@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schema.quantbook.app/payloads/position.schema.json",
+  "$comment": "quantbook protocol 1.1",
+  "title": "PositionPayload",
+  "description": "Domain body for a type=\"position\" message — a live snapshot of one open or flat position on a symbol.",
+  "type": "object",
+  "properties": {
+    "symbol": { "type": "string" },
+    "side": {
+      "type": "string",
+      "enum": ["long", "short", "flat"]
+    },
+    "size": { "type": "number" },
+    "entry_price": { "type": "number" },
+    "mark_price": { "type": "number" },
+    "liq_price": { "type": "number" },
+    "unrealized_pnl": { "type": "number" },
+    "margin": { "type": "number" },
+    "funding": { "type": "number" },
+    "fee": { "type": "number" },
+    "fee_percent": { "type": "number" },
+    "funding_rate": { "type": "number" },
+    "next_funding_time": { "type": "integer" },
+    "next_funding_amount": { "type": "number" }
+  },
+  "required": ["symbol", "side", "size"],
+  "additionalProperties": true
+}

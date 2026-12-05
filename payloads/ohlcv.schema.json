@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schema.quantbook.app/payloads/ohlcv.schema.json",
+  "$comment": "quantbook protocol 1.1",
+  "title": "OHLCVPayload",
+  "description": "Domain body for a type=\"ohlcv\" message — one OHLCV candle for a symbol at a given interval.",
+  "type": "object",
+  "properties": {
+    "ts": { "type": "integer" },
+    "interval": {
+      "type": "string",
+      "enum": ["1m", "5m", "15m", "30m", "1h", "4h", "1d"]
+    },
+    "symbol": { "type": "string" },
+    "open": { "type": "number" },
+    "high": { "type": "number" },
+    "low": { "type": "number" },
+    "close": { "type": "number" },
+    "volume": { "type": "integer" }
+  },
+  "required": ["ts", "interval", "symbol", "open", "high", "low", "close", "volume"],
+  "additionalProperties": true
+}

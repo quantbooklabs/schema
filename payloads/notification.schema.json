@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schema.quantbook.app/payloads/notification.schema.json",
+  "$comment": "quantbook protocol 1.1",
+  "title": "NotificationPayload",
+  "description": "Domain body for a type=\"notification\" message: a durable notice for the Quantbook operator, published on \"notification.<source>[.<detail>]\" and shown in the terminal's notification drawer.",
+  "type": "object",
+  "properties": {
+    "level": { "type": "string", "enum": ["info", "warning", "error"] },
+    "title": { "type": "string", "minLength": 1, "maxLength": 120 },
+    "body": { "type": "string", "maxLength": 4096 },
+    "link": { "type": "string", "maxLength": 512, "description": "Optional in-terminal destination, e.g. \"explorer:updates\"." }
+  },
+  "required": ["level", "title"],
+  "additionalProperties": true
+}

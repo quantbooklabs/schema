@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schema.quantbook.app/payloads/node_volume.schema.json",
+  "$comment": "quantbook protocol 1.1",
+  "title": "NodeVolumePayload",
+  "description": "Wrapped by a type=\"changes\" envelope on the fixed topic \"changes.volume\" — the server's node-wide cumulative traded volume, summed across every account and venue. This never resets.",
+  "type": "object",
+  "properties": {
+    "volume": { "type": "number" }
+  },
+  "required": ["volume"],
+  "additionalProperties": true
+}

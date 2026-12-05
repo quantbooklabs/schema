@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schema.quantbook.app/payloads/snapshot.schema.json",
+  "$comment": "quantbook protocol 1.1",
+  "title": "SnapshotPayload",
+  "description": "Domain body for a type=\"snapshot\" message — a full order book snapshot for a symbol, as a list of price levels.",
+  "type": "object",
+  "properties": {
+    "symbol": { "type": "string" },
+    "book": {
+      "type": "array",
+      "items": { "$ref": "book_level.schema.json" }
+    }
+  },
+  "required": ["symbol", "book"],
+  "additionalProperties": true
+}

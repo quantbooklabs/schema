@@ -1,0 +1,86 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schema.quantbook.app/envelope.schema.json",
+  "$comment": "quantbook protocol 1.1",
+  "title": "Envelope",
+  "description": "The common wrapper for every message sent over the Quantbook WebSocket/HTTP protocol. Every trade, order, control frame, and replay result is carried inside one of these envelopes, with the actual message body in 'payload' shaped according to 'type'.",
+  "type": "object",
+  "properties": {
+    "id": { "type": "string" },
+    "type": {
+      "type": "string",
+      "enum": [
+        "ticker",
+        "trade",
+        "order",
+        "snapshot",
+        "ohlcv",
+        "control.ack",
+        "control.stored",
+        "control.error",
+        "order.sync",
+        "position",
+        "changes",
+        "account",
+        "agent.message",
+        "agent.tool_call"
+      ]
+    },
+    "version": {
+      "type": "string",
+      "enum": ["1.0", "1.1"]
+    },
+    "ts": { "type": "integer" },
+    "seq": { "type": "integer" },
+    "source": { "type": "string" },
+    "topic": { "type": "string" },
+    "durable": { "type": "boolean" },
+    "ttl": { "type": "integer" },
+    "persistent_meta": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "routing": { "$ref": "#/$defs/RoutingMeta" },
+    "payload": {
+      "description": "Raw JSON body, shaped per 'type' — validate separately against the matching schema in payloads/, control/, etc."
+    },
+    "ack": { "$ref": "#/$defs/AckMeta" },
+    "explorer_meta": {
+      "type": "object",
+      "additionalProperties": { "type": "string" }
+    },
+    "replayed": { "type": "boolean" },
+    "replay_meta": { "$ref": "#/$defs/ReplayMeta" }
+  },
+  "required": ["id", "type", "version", "ts", "source", "topic", "payload"],
+  "additionalProperties": true,
+  "$defs": {
+    "RoutingMeta": {
+      "type": "object",
+      "properties": {
+        "shard_key": { "type": "string" },
+        "replayable": { "type": ["boolean", "null"] }
+      },
+      "additionalProperties": true
+    },
+    "AckMeta": {
+      "type": "object",
+      "properties": {
+        "for_id": { "type": "string" },
+        "status": { "type": "string" },
+        "reason": { "type": "string" }
+      },
+      "required": ["for_id", "status"],
+      "additionalProperties": true
+    },
+    "ReplayMeta": {
+      "type": "object",
+      "properties": {
+        "replay_id": { "type": "string" },
+        "original_ts": { "type": "integer" }
+      },
+      "required": ["replay_id", "original_ts"],
+      "additionalProperties": true
+    }
+  }
+}

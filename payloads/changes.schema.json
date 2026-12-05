@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schema.quantbook.app/payloads/changes.schema.json",
+  "$comment": "quantbook protocol 1.1",
+  "title": "ChangesPayload",
+  "description": "Domain body for a type=\"changes\" message — a generic wrapper used whenever some entity (a route, a position, an account's volume, a notice, etc.) was created, updated, or deleted. 'data' holds the full serialized entity and may legitimately be null, signaling that a previously-set value has cleared; validate its contents against whichever entity schema matches the topic it was received on.",
+  "type": "object",
+  "properties": {
+    "deleted": { "type": "boolean" },
+    "data": {}
+  },
+  "required": ["data"],
+  "additionalProperties": true
+}

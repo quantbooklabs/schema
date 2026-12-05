@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schema.quantbook.app/payloads/billing_notice.schema.json",
+  "$comment": "quantbook protocol 1.1",
+  "title": "BillingNoticePayload",
+  "description": "Wrapped by a type=\"changes\" envelope on topic \"changes.service.node.billing\" — an operator-facing warning or error about the node's USDC Volume Premium (for example a USDC allowance that is running low or used up, setup that is not finished, or a billing service that cannot be reached), or a signal that a previously-raised notice has cleared (the envelope's data is then null).",
+  "type": "object",
+  "properties": {
+    "level": {
+      "type": "string",
+      "enum": ["warning", "error"],
+      "description": "warning: benign or an early heads-up. error: a payment is blocked or failing."
+    },
+    "code": {
+      "type": "string",
+      "description": "Stable machine-readable reason. Known values: setup_required, not_configured, allowance_low, allowance_exhausted, relay_failed, hub_unreachable. New values may be added; treat unknown codes as generic."
+    },
+    "message": { "type": "string", "description": "Human-readable explanation suitable for showing to the operator." }
+  },
+  "required": ["level", "code", "message"],
+  "additionalProperties": true
+}

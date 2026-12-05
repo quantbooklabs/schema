@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schema.quantbook.app/payloads/account_volume.schema.json",
+  "$comment": "quantbook protocol 1.1",
+  "title": "AccountVolumePayload",
+  "description": "Wrapped by a type=\"changes\" envelope on topic \"changes.account.<venue>.<account_id>\" — one account's cumulative traded volume on a venue, updated whenever an order fill moves it. This never resets.",
+  "type": "object",
+  "properties": {
+    "account_id": { "type": "string" },
+    "venue": { "type": "string" },
+    "volume": { "type": "number" }
+  },
+  "required": ["account_id", "venue", "volume"],
+  "additionalProperties": true
+}

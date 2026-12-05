@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schema.quantbook.app/payloads/service_connection.schema.json",
+  "$comment": "quantbook protocol 1.1",
+  "title": "ServiceConnectionPayload",
+  "description": "Body of a control.connection.<name> broadcast — announces that a named service (e.g. a connector) has connected to or disconnected from the server.",
+  "type": "object",
+  "properties": {
+    "name": { "type": "string" },
+    "cid": { "type": "string" },
+    "status": {
+      "type": "string",
+      "enum": ["connected", "disconnected"]
+    }
+  },
+  "required": ["name", "status"],
+  "additionalProperties": true
+}

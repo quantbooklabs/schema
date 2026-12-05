@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schema.quantbook.app/payloads/order.schema.json",
+  "$comment": "quantbook protocol 1.1",
+  "title": "OrderPayload",
+  "description": "Domain body for a type=\"order\" message — one lifecycle event (new, partially filled, filled, canceled, etc.) for a specific order.",
+  "type": "object",
+  "properties": {
+    "order_id": { "type": "string" },
+    "account_id": { "type": "string" },
+    "symbol": { "type": "string" },
+    "side": { "type": "string" },
+    "orig_qty": { "type": "number" },
+    "qty": { "type": "number" },
+    "filled_qty": { "type": "number" },
+    "leaves_qty": { "type": "number" },
+    "price": { "type": "number" },
+    "reduce_only": { "type": "boolean" },
+    "post_only": { "type": "boolean" },
+    "fee": { "type": "number" },
+    "fee_asset": { "type": "string" },
+    "status": { "type": "string" },
+    "meta": {
+      "type": "object",
+      "additionalProperties": true
+    }
+  },
+  "required": ["order_id", "symbol", "side", "qty", "status"],
+  "additionalProperties": true
+}

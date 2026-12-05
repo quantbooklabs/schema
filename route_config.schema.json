@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schema.quantbook.app/route_config.schema.json",
+  "$comment": "quantbook protocol 1.1",
+  "title": "RouteConfig",
+  "description": "A persistent binding of a trading symbol to a venue and account, identified by route_id. A route tells a connector which accounts to run, and carries the per-symbol trading defaults (tick size, book depth, fee estimates, order-entry defaults) used by a trading UI.",
+  "type": "object",
+  "properties": {
+    "route_id": { "type": "string" },
+    "account_id": { "type": "string" },
+    "symbol": { "type": "string" },
+    "venue": { "type": "string" },
+    "tick_size": { "type": "number" },
+    "book_depth": { "type": "integer" },
+    "maker_fee_percent": { "type": "number" },
+    "taker_fee_percent": { "type": "number" },
+    "size_decimals": { "type": "integer" },
+    "default_size": { "type": "number" },
+    "default_ttl": { "type": "integer" },
+    "default_order_type": { "type": "string" },
+    "default_post_only": { "type": "boolean" },
+    "default_reduce_only": { "type": "boolean" },
+    "default_show_pnl": { "type": "boolean" },
+    "default_show_raw": { "type": "boolean" },
+    "default_order_mode": { "type": "string" },
+    "default_size_percent": { "type": "number" },
+    "default_exit_percent": { "type": "number" },
+    "default_exit_amount": { "type": "number" },
+    "default_exit_amount_unit": { "type": "string" },
+    "topics": {
+      "type": "object",
+      "properties": {
+        "market": { "type": "string" },
+        "order": { "type": "string" }
+      },
+      "required": ["market", "order"],
+      "additionalProperties": true
+    },
+    "explorer_meta": {
+      "type": "object",
+      "additionalProperties": { "type": "string" }
+    }
+  },
+  "required": ["route_id", "symbol", "venue", "tick_size", "book_depth", "topics"],
+  "additionalProperties": true
+}

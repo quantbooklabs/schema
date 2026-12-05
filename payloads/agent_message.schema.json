@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schema.quantbook.app/payloads/agent_message.schema.json",
+  "$comment": "quantbook protocol 1.1",
+  "title": "AgentMessagePayload",
+  "description": "Domain body for a type=\"agent.message\" message — one complete user or assistant turn in an AI agent conversation thread's durable history. Published once per finished turn, never per streamed delta.",
+  "type": "object",
+  "properties": {
+    "role": {
+      "type": "string",
+      "enum": ["user", "assistant"]
+    },
+    "text": { "type": "string" }
+  },
+  "required": ["role", "text"],
+  "additionalProperties": true
+}

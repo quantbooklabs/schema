@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schema.quantbook.app/venue_status.schema.json",
+  "$comment": "quantbook protocol 1.1",
+  "title": "VenueStatusData",
+  "description": "The data payload of a changes.service.<venue>.venue_status envelope — a connector's own live report of whether its WebSocket connection to the actual exchange venue (not to the Quantbook server itself) is currently up.",
+  "type": "object",
+  "properties": {
+    "status": {
+      "type": "string",
+      "enum": ["connected", "reconnecting"]
+    },
+    "since": { "type": "integer" }
+  },
+  "required": ["status", "since"],
+  "additionalProperties": true
+}

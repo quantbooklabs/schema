@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schema.quantbook.app/payloads/agent_tool_call.schema.json",
+  "$comment": "quantbook protocol 1.1",
+  "title": "AgentToolCallPayload",
+  "description": "Domain body for a type=\"agent.tool_call\" message — one tool invocation made during an AI agent turn, and its outcome. Exactly one of 'output'/'error' is set.",
+  "type": "object",
+  "properties": {
+    "tool_name": { "type": "string" },
+    "tool_use_id": { "type": "string" },
+    "input": {},
+    "output": { "type": "string" },
+    "error": { "type": "string" }
+  },
+  "required": ["tool_name", "tool_use_id", "input"],
+  "additionalProperties": true
+}

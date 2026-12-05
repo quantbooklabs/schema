@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schema.quantbook.app/control/error.schema.json",
+  "$comment": "quantbook protocol 1.1",
+  "title": "ControlErrorPayload",
+  "description": "Body of a control.error message — the server's rejection of a prior envelope, identifying which one and why. 'code' is a short machine-readable identifier (e.g. PERSIST_FAILED, INVALID_ENVELOPE, MISSING_TTL, UNKNOWN_TYPE); it is intentionally left as a plain string rather than an enum, since new codes may be added without that being a breaking schema change.",
+  "type": "object",
+  "properties": {
+    "for_id": { "type": "string" },
+    "code": { "type": "string" },
+    "message": { "type": "string" }
+  },
+  "required": ["for_id", "code", "message"],
+  "additionalProperties": true
+}

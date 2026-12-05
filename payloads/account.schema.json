@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schema.quantbook.app/payloads/account.schema.json",
+  "$comment": "quantbook protocol 1.1",
+  "title": "AccountPayload",
+  "description": "Domain body for a type=\"account\" message — a live snapshot of one trading account on a venue. account_id/venue/wallet/slippage_pct/book_depth are static identity fields; the rest are live venue data, reported best-effort since not every venue exposes every field.",
+  "type": "object",
+  "properties": {
+    "account_id": { "type": "string" },
+    "venue": { "type": "string" },
+    "wallet": { "type": "string" },
+    "slippage_pct": { "type": "number" },
+    "book_depth": { "type": "integer" },
+    "equity": { "type": "number" },
+    "balance": { "type": "number" },
+    "margin_used": { "type": "number" },
+    "available_balance": { "type": "number" },
+    "unrealized_pnl": { "type": "number" },
+    "positions": {
+      "type": "array",
+      "items": { "$ref": "position.schema.json" }
+    },
+    "total_fee": { "type": "number" }
+  },
+  "required": ["account_id", "venue"],
+  "additionalProperties": true
+}
