@@ -6,11 +6,7 @@ section for the full policy.
 
 ## Unreleased
 
-- New `type: "notification"` envelope (`payloads/notification.schema.json`, `NotificationPayload`): a durable
-  operator-facing notice on `notification.<source>[.<detail>]`. Additive; no existing shape changed.
-- The operator billing notice topic is now `changes.service.node.billing` (was `changes.service.server.billing`) and the
-  node's own frames use `source: "node"`: the Quantbook server's self-managed service entry is named `node`. Payload
-  shapes are unchanged.
+Nothing yet.
 
 ## 1.1 — initial snapshot
 
@@ -56,3 +52,11 @@ strict semver. This does not change any envelope or payload schema.
 A connector that identifies itself with `X-Service-Name` must also send `X-Protocol-Version: <major>.<minor>`
 on its `/ws` dial. A missing, malformed, or incompatible value (different major, or a minor newer than the
 server's) is rejected with HTTP `426` before the upgrade. Anonymous (browser UI) dials are unaffected.
+
+### Notification envelope and `node` service name (still protocol 1.1)
+
+- New `type: "notification"` envelope (`payloads/notification.schema.json`, `NotificationPayload`): a durable
+  operator-facing notice on `notification.<source>[.<detail>]`. Additive; no existing shape changed.
+- The operator billing notice topic is now `changes.service.node.billing` (was `changes.service.server.billing`) and the
+  node's own frames use `source: "node"`: the Quantbook server's self-managed service entry is named `node`. Payload
+  shapes are unchanged.
